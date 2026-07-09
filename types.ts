@@ -49,3 +49,4 @@ export type Smartphone = {
 
     // URL dell'immagine ufficiale del prodotto
     imageUrl?: string;
+};
