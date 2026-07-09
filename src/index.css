@@ -1,0 +1,208 @@
+/* =====================================================
+   STILI GLOBALI DELL'APPLICAZIONE
+   Questi stili si applicano a tutta la SPA
+   ===================================================== */
+
+/* Reset base: rimuovo il margin di default del body */
+body {
+  margin: 0;
+  background-color: #f8f9fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Altezza minima per far sì che il footer stia sempre in fondo */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================================================
+   CARD SMARTPHONE
+   Stile per le card nella lista e nei preferiti
+   ===================================================== */
+.phone-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Effetto hover: la card si solleva leggermente */
+.phone-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================================
+   PULSANTE PREFERITI
+   Il cuore che appare su ogni card
+   ===================================================== */
+.favorite-btn {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  padding: 4px;
+  line-height: 1;
+}
+
+/* Animazione quando si clicca il cuore */
+.favorite-btn:hover {
+  transform: scale(1.2);
+}
+
+/* Cuore pieno = preferito aggiunto */
+.favorite-btn.active {
+  color: #dc3545;
+}
+
+/* Cuore vuoto = non ancora preferito */
+.favorite-btn.inactive {
+  color: #adb5bd;
+}
+
+/* =====================================================
+   PULSANTE COMPARATORE
+   Il pulsante per aggiungere al confronto
+   ===================================================== */
+.compare-btn {
+  font-size: 0.8rem;
+  transition: all 0.2s ease;
+}
+
+/* Stile quando l'elemento è già nel comparatore */
+.compare-btn.in-compare {
+  background-color: #0d6efd;
+  color: white;
+  border-color: #0d6efd;
+}
+
+/* =====================================================
+   COMPARATORE AFFIANCATO
+   Layout per la pagina di confronto tra smartphone
+   ===================================================== */
+.compare-column {
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 16px;
+  background: white;
+}
+
+/* Riga di confronto: nome proprietà + valori affiancati */
+.compare-row {
+  border-bottom: 1px solid #f1f3f5;
+  padding: 10px 0;
+}
+
+/* Ultima riga senza bordo */
+.compare-row:last-child {
+  border-bottom: none;
+}
+
+/* =====================================================
+   BADGE CATEGORIA
+   Etichetta colorata per la categoria dello smartphone
+   ===================================================== */
+.category-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* =====================================================
+   BARRA INFERIORE COMPARATORE (STICKY)
+   Barra fissa in basso che mostra gli elementi nel comparatore
+   ===================================================== */
+.compare-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #212529;
+  color: white;
+  padding: 10px 20px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================================
+   PAGINA DI DETTAGLIO
+   Stile per la card di dettaglio singolo smartphone
+   ===================================================== */
+.detail-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Proprietà nella pagina dettaglio */
+.detail-prop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.detail-prop:last-child {
+  border-bottom: none;
+}
+
+/* Etichetta della proprietà */
+.detail-prop-label {
+  font-weight: 600;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+/* Valore della proprietà */
+.detail-prop-value {
+  font-weight: 500;
+  color: #212529;
+}
+
+/* =====================================================
+   STATI VUOTI
+   Messaggi quando non ci sono risultati
+   ===================================================== */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #adb5bd;
+}
+
+.empty-state i {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.empty-state h4 {
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+/* =====================================================
+   ANIMAZIONE CARICAMENTO
+   Spinner mentre aspettiamo i dati dal backend
+   ===================================================== */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+/* Spaziatura in fondo per non coprire la compare-bar */
+.page-content {
+  padding-bottom: 80px;
+}
